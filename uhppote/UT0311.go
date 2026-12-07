@@ -21,6 +21,30 @@ type ut0311 struct {
 var guard sync.Mutex
 var NOTIMEOUT = time.Time{}
 
+type SocketOption int
+
+const (
+	ReuseAddr SocketOption = iota
+	ReusePort
+	TcpQuickAck
+)
+
+func (so SocketOption) String() string {
+	switch so {
+	case ReuseAddr:
+		return "SO_REUSEADDR"
+
+	case ReusePort:
+		return "SO_REUSEPORT"
+
+	case TcpQuickAck:
+		return "TCP_QUICKACK"
+
+	default:
+		return "???"
+	}
+}
+
 /*
  * Broadcasts a request to a UDP address and returns the replies collected within the duration of
  * the 'timeout' of the 'udp' struct.
@@ -268,8 +292,14 @@ func (u *ut0311) SendUDP(addr *net.UDPAddr, request []byte) ([]byte, error) {
 		Control: func(network, address string, connection syscall.RawConn) (err error) {
 			var operr error
 
+			options := []SocketOption{}
+			if bind.Port != 0 {
+				options = append(options, ReuseAddr)
+				options = append(options, ReusePort)
+			}
+
 			f := func(fd uintptr) {
-				operr = setSocketOptions(fd)
+				operr = setSocketOptions(fd, options...)
 			}
 
 			if err := connection.Control(f); err != nil {
@@ -391,8 +421,14 @@ func (u *ut0311) SendTCP(addr *net.TCPAddr, request []byte) ([]byte, error) {
 		Control: func(network, address string, connection syscall.RawConn) (err error) {
 			var operr error
 
+			options := []SocketOption{}
+			if bind.Port != 0 {
+				options = append(options, ReuseAddr)
+				options = append(options, ReusePort)
+			}
+
 			f := func(fd uintptr) {
-				operr = setSocketOptions(fd)
+				operr = setSocketOptions(fd, options...)
 			}
 
 			if err := connection.Control(f); err != nil {

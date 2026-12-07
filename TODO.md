@@ -2,6 +2,9 @@
 
 ## In Progress
 
+- [ ] [Concurrent UDP requests can share a local port and receive each other's replies ](https://codeberg.org/uhppoted/uhppoted-core/issues/1)
+    - [x] set SO_REUSEADDR for non-ephemeral ports only
+
 
 ## To Be Done
 - [ ] Unit test for Task.MarshalJSON

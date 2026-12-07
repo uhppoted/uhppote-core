@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+### Updated
+1. Set SO_REUSEADDR only for non-ephemeral ports.
+
 
 ## [0.9.1](https://codeberg.org/uhppoted/uhppote-core/releases/tag/v0.9.1) - 2026-10-06
 
