@@ -34,6 +34,9 @@ build: format
 test: build
 	go test ./...
 
+integration-tests: build
+	go test -tags=integration ./...
+
 benchmark: build
 	go test -bench=.  ./... 
 

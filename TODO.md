@@ -4,6 +4,24 @@
 
 - [ ] [Concurrent UDP requests can share a local port and receive each other's replies ](https://codeberg.org/uhppoted/uhppoted-core/issues/1)
     - [x] set SO_REUSEADDR for non-ephemeral ports only
+    - [ ] integration test
+    - [x] uhppoted-lib
+    - [x] uhppoted-simulator
+    - [x] uhppoted-cli
+    - [x] uhppoted-rest
+    - [x] uhppoted-mqtt
+    - [x] uhppoted-httpd
+    - [ ] uhppoted-dll
+    - [ ] uhppoted-codegen
+    - [ ] uhppoted-tunnel
+    - [ ] uhppoted-app-db
+    - [ ] uhppoted-app-s3
+    - [ ] uhppoted-app-sheets
+    - [ ] uhppoted-app-wild-apricot
+    - [ ] uhppoted-lib-dotnet
+    - [ ] uhppoted-lib-node-red
+    - [ ] uhppoted-lib-nodejs
+    - [ ] uhppoted-lib-python
 
 
 ## To Be Done
