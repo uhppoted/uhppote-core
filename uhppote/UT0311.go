@@ -299,10 +299,6 @@ func (u *ut0311) SendUDP(addr *net.UDPAddr, request []byte) ([]byte, error) {
 			// 	options = append(options, ReusePort)
 			// }
 
-			// FIXME ** REMOVE - QUICK SANITY TEST ONLY **
-			options = append(options, ReuseAddr)
-			options = append(options, ReusePort)
-
 			f := func(fd uintptr) {
 				operr = setSocketOptions(fd, options...)
 			}
