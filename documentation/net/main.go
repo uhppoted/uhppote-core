@@ -1,3 +1,5 @@
+//go:build ignore
+
 // Quick and dirty script to test UDP client ports with SO_REUSEDADDR.
 //
 // Ref. https://codeberg.org/uhppoted/uhppoted-core/issues/1)
