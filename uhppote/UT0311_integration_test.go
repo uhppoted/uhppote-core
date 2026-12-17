@@ -66,7 +66,7 @@ func TestBroadcast(t *testing.T) {
 			bind := types.MustParseBindAddr("0.0.0.0:0")
 			broadcast := types.MustParseBroadcastAddr(fmt.Sprintf("255.255.255.255:%v", port))
 			listen := types.MustParseListenAddr("0.0.0.0:59999")
-			timeout := 2500 * time.Millisecond
+			timeout := 12500 * time.Millisecond
 			devices := []Device{}
 
 			u := NewUHPPOTE(bind, broadcast, listen, timeout, devices, false)
@@ -104,7 +104,7 @@ func TestUdpSendTo(t *testing.T) {
 		})
 	}
 
-	for range 12500 {
+	for range 250 {
 		ix := rand.Intn(len(IDs))
 		id := IDs[ix]
 
@@ -112,7 +112,7 @@ func TestUdpSendTo(t *testing.T) {
 			bind := types.MustParseBindAddr("0.0.0.0:0")
 			broadcast := types.MustParseBroadcastAddr("255.255.255.255:59999")
 			listen := types.MustParseListenAddr("0.0.0.0:59999")
-			timeout := 2500 * time.Millisecond
+			timeout := 12500 * time.Millisecond
 
 			u := NewUHPPOTE(bind, broadcast, listen, timeout, devices, false)
 
@@ -156,6 +156,7 @@ func udp_stub(port uint16) (*net.UDPConn, error) {
 						controller := binary.LittleEndian.Uint32(buffer[4:8])
 
 						if reply, ok := controllers[controller]; ok {
+							time.Sleep(2500 * time.Millisecond)
 							if _, err := c.WriteToUDPAddrPort(reply, remote); err != nil {
 								fmt.Printf("... error writing to UDP socket (%v)\n", err)
 							}

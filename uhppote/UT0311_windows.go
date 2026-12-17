@@ -18,13 +18,13 @@ func setSocketOptions(fd uintptr, options ...SocketOption) error {
 		case ReusePort:
 			// NTS: seems SO_REUSEPORT not supported on Windows
 			// if err := syscall.SetsockoptInt(syscall.Handle(fd), syscall.SOL_SOCKET, syscall.SO_REUSEPORT, 1); err != nil {
-			// 	return err
+			// 	   return err
 			// }
 
 		case TcpQuickAck:
 			// NTS: seems TCP_QUICKACK not supported on Windows
-			// if err := syscall.SetsockoptInt(syscall.Handle(fd), syscall.SOL_SOCKET, syscall.TCP_QUICKACK, 1); err != nil {
-			// 	return err
+			// if err := syscall.SetsockoptInt(int(fd), syscall.IPPROTO_TCP, syscall.TCP_QUICKACK, 1); err != nil {
+			//     return err
 			// }
 		}
 	}

@@ -21,10 +21,10 @@ func setSocketOptions(fd uintptr, options ...SocketOption) error {
 			}
 
 		case TcpQuickAck:
-			// 	// NTS: seems TCP_QUICKACK not supported on MacOS
-			// 	// if err := syscall.SetsockoptInt(int(fd), syscall.SOL_SOCKET, syscall.TCP_QUICKACK, 1); err != nil {
-			// 	// 	return err
-			// 	// }
+			// NTS: seems TCP_QUICKACK not supported on MacOS
+			// if err := syscall.SetsockoptInt(int(fd), syscall.IPPROTO_TCP, syscall.TCP_QUICKACK, 1); err != nil {
+			// 	   return err
+			// }
 
 		}
 	}

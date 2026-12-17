@@ -1,6 +1,7 @@
 package uhppote
 
 import (
+	"golang.org/x/sys/unix"
 	"syscall"
 )
 
@@ -16,13 +17,13 @@ func setSocketOptions(fd uintptr, options ...SocketOption) error {
 			}
 
 		case ReusePort:
-		// NTS: seems SO_REUSEPORT not supported on linux
-		// if err := syscall.SetsockoptInt(int(fd), syscall.SOL_SOCKET, syscall.SO_REUSEPORT, 1); err != nil {
-		// 	return err
-		// }
+			if err := unix.SetsockoptInt(int(fd), unix.SOL_SOCKET, unix.SO_REUSEPORT, 1); err != nil {
+				return err
+			}
 
+		// NTS: TCP_QUICKACK is not permanent and the kernel may revert to delayed ACKs if it so chooses
 		case TcpQuickAck:
-			if err := syscall.SetsockoptInt(int(fd), syscall.SOL_SOCKET, syscall.TCP_QUICKACK, 1); err != nil {
+			if err := syscall.SetsockoptInt(int(fd), syscall.IPPROTO_TCP, syscall.TCP_QUICKACK, 1); err != nil {
 				return err
 			}
 		}
