@@ -94,7 +94,7 @@ func TestUdpSendTo(t *testing.T) {
 	for _, id := range IDs {
 		jx := rand.Intn(len(ports))
 		port := ports[jx]
-		address := types.ControllerAddrFrom(netip.MustParseAddr("192.168.1.125"), port)
+		address := types.ControllerAddrFrom(netip.MustParseAddr("127.0.0.1"), port)
 
 		devices = append(devices, Device{
 			Name:     fmt.Sprintf("%v", id),
