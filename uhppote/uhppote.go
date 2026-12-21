@@ -183,7 +183,8 @@ func sendto[T any](u *uhppote, serialNumber uint32, request any) (T, error) {
 
 		// ... reply with incorrect controller ID ?
 		if ID := binary.LittleEndian.Uint32(response[4:8]); serialNumber != 0 && ID != serialNumber {
-			return reply, fmt.Errorf("invalid controller ID - expected:%v, got:%v", serialNumber, ID)
+			// return reply, fmt.Errorf("invalid controller ID - expected:%v, got:%v", serialNumber, ID)
+			return reply, &IncorrectControllerError{Expected: serialNumber, Got: ID}
 		}
 
 		// ... unparseable reply ?

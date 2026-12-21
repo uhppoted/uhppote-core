@@ -4,13 +4,12 @@
 
 - [ ] [Concurrent UDP requests can share a local port and receive each other's replies](https://codeberg.org/uhppoted/uhppoted-core/issues/1)
     - [x] set SO_REUSEADDR for non-ephemeral ports only
-    - [ ] add allowReuseAddr to the config
-    - [ ] add allowReusePort to the config
 
     - [ ] integration test
         - [x] broadcast
         - [x] UDP send-to
         - [ ] TCP
+        - [ ] docker
 
     - [x] uhppoted-lib
     - [x] uhppoted-simulator
