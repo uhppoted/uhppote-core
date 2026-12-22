@@ -38,9 +38,5 @@ func setSocketOptions(fd uintptr, options ...SocketOption) error {
 		return err
 	}
 
-	// if err := syscall.SetsockoptInt(int(fd), syscall.IPPROTO_TCP, syscall.TCP_QUICKACK, 1); err != nil {
-	// 	return err
-	// }
-
 	return nil
 }

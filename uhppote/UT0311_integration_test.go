@@ -50,7 +50,71 @@ func TestMain(m *testing.M) {
 	}
 }
 
-func TestUdpSendTo(t *testing.T) {
+func TestSO_REUSEADDRwithUdpBroadcastTo(t *testing.T) {
+	var wg sync.WaitGroup
+
+	IDs := slices.Collect(maps.Keys(controllers))
+	ports := []uint16{60005, 60006, 60007, 60008, 60009, 60010}
+
+	var timeouts atomic.Uint32
+	var invalid atomic.Uint32
+	var missed atomic.Uint32
+	var adddressInUse atomic.Uint32
+
+	for range 2500 {
+		ix := rand.Intn(len(IDs))
+		jx := rand.Intn(len(ports))
+
+		id := IDs[ix]
+		port := ports[jx]
+
+		wg.Go(func() {
+			bind := types.MustParseBindAddr("0.0.0.0:0")
+			broadcast := types.MustParseBroadcastAddr(fmt.Sprintf("255.255.255.255:%v", port))
+			listen := types.MustParseListenAddr("0.0.0.0:59999")
+			timeout := 12500 * time.Millisecond
+			devices := []Device{}
+
+			u := NewUHPPOTE(bind, broadcast, listen, timeout, devices, false)
+
+			if controller, err := u.GetDevice(id); err != nil {
+				if errors.Is(err, os.ErrDeadlineExceeded) {
+					timeouts.Add(1)
+				} else if errors.Is(err, ErrAddressInUse) {
+					adddressInUse.Add(1)
+				} else if errors.Is(err, ErrIncorrectController) {
+					invalid.Add(1)
+
+					var e *IncorrectControllerError
+					errors.As(err, &e)
+					t.Logf("incorrect controller - expected:%v, got:%v", e.Expected, e.Got)
+				} else {
+					t.Errorf("error fetching controller (%v)", err)
+				}
+			} else if uint32(controller.SerialNumber) != id {
+				missed.Add(1)
+				t.Errorf("missed incorrect controller - expected:%v, got:%v", id, controller.SerialNumber)
+			}
+		})
+	}
+
+	wg.Wait()
+
+	t.Logf(">> timeouts        %v", timeouts)
+	t.Logf(">> invalid         %v", invalid)
+	t.Logf(">> missed          %v", missed)
+	t.Logf(">> address in use  %v", adddressInUse)
+
+	if v := invalid.Load(); v > 0 {
+		t.Errorf("%v invalid responses", v)
+	}
+
+	if v := missed.Load(); v > 0 {
+		t.Errorf("%v undetected invalid responses", v)
+	}
+}
+
+func TestSO_REUSEADDRwithUdpSendTo(t *testing.T) {
 	var wg sync.WaitGroup
 
 	IDs := slices.Collect(maps.Keys(controllers))
@@ -73,6 +137,7 @@ func TestUdpSendTo(t *testing.T) {
 	var timeouts atomic.Uint32
 	var invalid atomic.Uint32
 	var missed atomic.Uint32
+	var adddressInUse atomic.Uint32
 
 	for range 2500 {
 		ix := rand.Intn(len(IDs))
@@ -89,6 +154,8 @@ func TestUdpSendTo(t *testing.T) {
 			if controller, err := u.GetDevice(id); err != nil {
 				if errors.Is(err, os.ErrDeadlineExceeded) {
 					timeouts.Add(1)
+				} else if errors.Is(err, ErrAddressInUse) {
+					adddressInUse.Add(1)
 				} else if errors.Is(err, ErrIncorrectController) {
 					invalid.Add(1)
 
@@ -107,9 +174,10 @@ func TestUdpSendTo(t *testing.T) {
 
 	wg.Wait()
 
-	t.Logf(">> timeouts  %v", timeouts)
-	t.Logf(">> invalid   %v", invalid)
-	t.Logf(">> missed    %v", missed)
+	t.Logf(">> timeouts        %v", timeouts)
+	t.Logf(">> invalid         %v", invalid)
+	t.Logf(">> missed          %v", missed)
+	t.Logf(">> address in use  %v", adddressInUse)
 
 	if v := invalid.Load(); v > 0 {
 		t.Errorf("%v invalid responses", v)

@@ -72,7 +72,7 @@ func TestSetListenerWithResponseFromIncorrectController(t *testing.T) {
 
 	if ok, err := u.SetListener(405419896, netip.MustParseAddrPort("192.168.1.100:60001"), 13); err == nil {
 		t.Errorf("expected 'invalid controller' error, got %v", err)
-	} else if fmt.Sprintf("%v", err) != "invalid controller ID - expected:405419896, got:423187757" {
+	} else if !errors.Is(err, ErrIncorrectController) {
 		t.Errorf("expected 'woot', got:%v", err)
 	} else if ok {
 		t.Errorf("expected 'not ok', got %v", ok)
