@@ -84,7 +84,7 @@ func (u *ut0311) Broadcast(addr *net.UDPAddr, request []byte) ([][]byte, error) 
 		if errors.Is(err, syscall.EADDRINUSE) {
 			return nil, &AddressInUseError{Address: bind.AddrPort()}
 		} else {
-			return nil, fmt.Errorf("error creating UDP socket (%v)", err)
+			return nil, err
 		}
 	} else if sock == nil {
 		return nil, fmt.Errorf("open() created invalid UDP socket (%v)", sock)
@@ -107,7 +107,7 @@ func (u *ut0311) Broadcast(addr *net.UDPAddr, request []byte) ([][]byte, error) 
 					if errors.Is(err, syscall.EADDRINUSE) {
 						return nil, &AddressInUseError{Address: bind.AddrPort()}
 					} else {
-						return nil, fmt.Errorf("error creating UDP socket (%v)", err)
+						return nil, err
 					}
 				} else if sock == nil {
 					return nil, fmt.Errorf("open() created invalid UDP socket (%v)", sock)
@@ -206,7 +206,7 @@ func (u *ut0311) BroadcastTo(addr *net.UDPAddr, request []byte, callback func([]
 		if errors.Is(err, syscall.EADDRINUSE) {
 			return nil, &AddressInUseError{Address: bind.AddrPort()}
 		} else {
-			return nil, fmt.Errorf("error creating UDP socket (%v)", err)
+			return nil, err
 		}
 	} else if sock == nil {
 		return nil, fmt.Errorf("open() created invalid UDP socket (%v)", sock)
@@ -229,7 +229,7 @@ func (u *ut0311) BroadcastTo(addr *net.UDPAddr, request []byte, callback func([]
 					if errors.Is(err, syscall.EADDRINUSE) {
 						return nil, &AddressInUseError{Address: bind.AddrPort()}
 					} else {
-						return nil, fmt.Errorf("error creating UDP socket (%v)", err)
+						return nil, err
 					}
 				} else if sock == nil {
 					return nil, fmt.Errorf("invalid UDP socket (%v)", sock)
@@ -339,7 +339,11 @@ func (u *ut0311) SendUDP(addr *net.UDPAddr, request []byte) ([]byte, error) {
 	var connection net.Conn
 
 	if sock, err := dialer.Dial("udp4", address); err != nil {
-		return nil, err
+		if errors.Is(err, syscall.EADDRINUSE) {
+			return nil, &AddressInUseError{Address: bind.AddrPort()}
+		} else {
+			return nil, err
+		}
 	} else if sock == nil {
 		return nil, fmt.Errorf("invalid UDP socket (%v)", sock)
 	} else {
@@ -364,7 +368,7 @@ func (u *ut0311) SendUDP(addr *net.UDPAddr, request []byte) ([]byte, error) {
 					if errors.Is(err, syscall.EADDRINUSE) {
 						return nil, &AddressInUseError{Address: bind.AddrPort()}
 					} else {
-						return nil, fmt.Errorf("error creating UDP socket (%v)", err)
+						return nil, err
 					}
 				} else if sock == nil {
 					return nil, fmt.Errorf("open() created invalid UDP socket (%v)", sock)
@@ -498,7 +502,7 @@ func (u *ut0311) SendTCP(addr *net.TCPAddr, request []byte) ([]byte, error) {
 					if errors.Is(err, syscall.EADDRINUSE) {
 						return nil, &AddressInUseError{Address: bind.AddrPort()}
 					} else {
-						return nil, fmt.Errorf("error creating TCP socket (%v)", err)
+						return nil, err
 					}
 				} else if sock == nil {
 					return nil, fmt.Errorf("open() created invalid TCP socket (%v)", sock)
