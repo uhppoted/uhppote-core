@@ -5,14 +5,15 @@
 - [ ] [Concurrent UDP requests can share a local port and receive each other's replies](https://codeberg.org/uhppoted/uhppoted-core/issues/1)
     - [x] set SO_REUSEADDR for non-ephemeral ports only
 
-    - [ ] integration test
-        - [ ] broadcast
+    - [x] integration test
+        - [x] `set_listener_test.go:76: expected 'woot', got:response from incorrect controller - expected:405419896, got:423187757`
+        - [x] broadcast
         - [x] UDP send-to
-            - [ ] workflow sysctl
-            - [ ] workflow test matrix (Linux, BSD, Windows, MacOS)
-        - [ ] TCP
-        - [ ] docker
-        - [ ] `set_listener_test.go:76: expected 'woot', got:response from incorrect controller - expected:405419896, got:423187757`
+        - [x] workflow: sysctl
+        - [x] workflow: test matrix (Linux, BSD, Windows, MacOS)
+        - [x] workflow: on release
+        - [x] docker
+        - [x] ~~TCP~~
 
     - [x] uhppoted-lib
     - [x] uhppoted-simulator

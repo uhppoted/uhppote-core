@@ -37,7 +37,7 @@ test: build
 integration-tests: build
 	go test -count=1 -tags=integration ./...
 
-docker-tests: build
+integration-tests-docker: build
 	docker run --rm --sysctl net.ipv4.ip_local_port_range="40000 40500" -v $(CURDIR):/app -w /app golang:1.27 go test -count=1 -v -tags=integration  -run 'TestSO_REUSEADDR' ./...
 
 benchmark: build
